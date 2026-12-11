@@ -1,119 +1,65 @@
-const responseGithub = httpGet(
-  "https://api.github.com/users/josexs/repos?per_page=100"
-);
-const githubProjects = JSON.parse(responseGithub);
-const excludeProjects =
-  "josexs.github.io josexs josexs-card react-gif-expert comovaeltrafico";
-const projectData = [
+const projects = [
   {
-    name: "CarsTournaments",
-    image: `assets/img/carsTournaments.png`,
-    detail: "Torneos ficticios para coches",
-    github: "https://github.com/carsTournaments",
-    tags: ["typescript", "Ionic"],
+    number: "01",
+    name: "XSMusic",
+    type: "INDEPENDENT PRODUCT",
+    description: "An independent platform for electronic music, bringing artists, clubs, events and music discovery together.",
+    tags: ["Product development", "Full-stack", "Music"],
+    url: "https://xsmusic.es",
+    linkLabel: "Explore the platform",
+    mark: "XS<span>MUSIC</span>"
   },
-];
-githubProjects.forEach((project) => {
-  const exclude = excludeProjects.includes(project.name);
-  if (!exclude) {
-    return projectData.push({
-      name: project.name,
-      image: `assets/img/${project.name}.png`,
-      detail: project.description ?? "",
-      github: project.html_url,
-      tags: project.topics,
-    });
+  {
+    number: "02",
+    name: "XSTheme",
+    type: "DEVELOPER TOOL",
+    description: "A dark Visual Studio Code theme built around deep tones, clean contrast and a distinctive red accent.",
+    tags: ["VS Code", "Theme design", "Open source"],
+    url: "https://marketplace.visualstudio.com/items?itemName=JoseXS.xstheme",
+    linkLabel: "View on Marketplace",
+    image: "assets/img/vscode-xstheme.png"
+  },
+  {
+    number: "03",
+    name: "JoseXS CLI",
+    type: "NPM PACKAGE",
+    description: "A small command-line project published to npm — making useful developer utilities available straight from the terminal.",
+    tags: ["Node.js", "CLI", "npm"],
+    url: "https://www.npmjs.com/package/josexs",
+    linkLabel: "View npm package",
+    image: "assets/img/orange-cli.png"
+  },
+  {
+    number: "04",
+    name: "Router CLI",
+    type: "OPEN SOURCE TOOL",
+    description: "A terminal utility to manage a TP-Link AX3000 / Archer AX55 router without relying on the web interface.",
+    tags: ["CLI", "Automation", "Networking"],
+    url: "https://github.com/josexs/router-cli",
+    linkLabel: "View source on GitHub",
+    mark: "ROUTER<span>_</span>"
   }
-});
+];
 
-const createTagsForProjects = () => {
-  const tags = [];
-  projectData.map((item) => {
-    item.tags.forEach((item) => {
-      if (!tags.includes(item)) {
-        tags.push(item);
-      }
-    });
-  });
+const projectContainer = document.getElementById("project-container");
 
-  const filterContainer = document.getElementById("filterProjects");
-  filterContainer.innerHTML += `<button class="btn filter-btn filter-project active">Todos</button>`;
+if (projectContainer) {
+  projectContainer.innerHTML = projects.map((project) => {
+    const visual = project.image
+      ? `<div class="project-visual"><span class="project-number">${project.number} / 04</span><img src="${project.image}" alt="${project.name} preview" loading="lazy"></div>`
+      : `<div class="project-visual no-image"><span class="project-number">${project.number} / 04</span><div class="project-mark">${project.mark}</div></div>`;
 
-  tags.forEach((tag) => {
-    filterContainer.innerHTML += `<button class="btn filter-btn filter-project capitalize">${tag}</button>`;
-  });
-};
-
-const createProjectCards = (data) => {
-  let projectContainer = document.getElementById("project-container");
-
-  projectContainer.innerHTML += `
-            <div class="project-card" project-tags="${data.tags}">
-                <div class="project-wrapper">
-                    <div class="project-thumbnail">
-                        <img src="assets/img/close.png" class="close-btn" alt="">
-                        <img src="${data.image}" class="project-image" alt="${data.name}">
-                        <span class="tags capitalize">${data.tags}</span>
-                    </div>
-
-                    <div class="project-body">
-                        <h1 class="project-name">${data.name}</h1>
-                        <p class="project-detail">${data.detail}</p>
-                        <a href="${data.github}" target="_blank" class="btn">Ver en Github</a>
-                    </div>
-                </div>
-            </div>
+    return `
+      <article class="project-card">
+        ${visual}
+        <div class="project-body">
+          <div class="project-meta"><span class="project-type">${project.type}</span><span>0${project.number}</span></div>
+          <h3>${project.name}</h3>
+          <p>${project.description}</p>
+          <div class="project-tags">${project.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
+          <a class="project-link" href="${project.url}" target="_blank" rel="noopener noreferrer">${project.linkLabel}<span>↗</span></a>
+        </div>
+      </article>
     `;
-};
-
-createTagsForProjects();
-projectData.forEach((data) => createProjectCards(data));
-
-// project cards open and close functions
-const projects = document.querySelectorAll(".project-card");
-
-projects.forEach((card, index) => {
-  let closeBtn = card.querySelector(".close-btn");
-  closeBtn.addEventListener("click", () => {
-    projects.forEach((item, i) => {
-      item.classList.remove("blur");
-    });
-    card.classList.remove("active");
-  });
-
-  card.addEventListener("click", (e) => {
-    if (e.path[0] != closeBtn) {
-      projects.forEach((item, i) => {
-        if (i != index) {
-          item.classList.add("blur");
-        }
-      });
-      card.classList.add("active");
-    }
-  });
-});
-
-// project filter function
-const tagsProjects = document.querySelectorAll(".filter-project");
-tagsProjects.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    projects.forEach((card) => {
-      if (btn.innerHTML.toLowerCase() == "todos") {
-        card.style.display = "block";
-      } else {
-        if (
-          card
-            .getAttribute("project-tags")
-            .includes(btn.innerHTML.toLowerCase())
-        ) {
-          card.style.display = "block";
-        } else {
-          card.style.display = "none";
-        }
-      }
-    });
-
-    tagsProjects.forEach((item) => item.classList.remove("active"));
-    btn.classList.add("active");
-  });
-});
+  }).join("");
+}
