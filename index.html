@@ -1,109 +1,141 @@
-<!DOCTYPE html>
-<html lang="es">
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JoseXS</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="JoseXS — Independent developer and product builder from Spain. Building things, solving problems, figuring out what's next.">
+  <meta property="og:title" content="JoseXS — Independent Developer">
+  <meta property="og:description" content="Building things. Solving problems. Figuring out what's next.">
+  <meta property="og:type" content="website">
+  <title>JoseXS — Independent Developer & Product Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
-<body class="animate__animated animate__fadeIn">
-    <nav class="navbar">
-        <h1 class="logo">JoseXS</h1>
-        <ul class="nav-links-container">
-            <li class="nav-link"><a href="#home-section" class="links active">Inicio</a></li>
-            <li class="nav-link"><a href="#about-section" class="links">Sobre mi</a></li>
-            <li class="nav-link"><a href="#article-section" class="links">Articulos</a></li>
-            <li class="nav-link"><a href="#project-section" class="links">Proyectos</a></li>
-            <li class="nav-link"><a href="#contact-section" class="links">Contacto</a></li>
-        </ul>
-
-        <!-- Toggle -->
-        <div class="toggle-btn">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+<body>
+  <div class="site-shell">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="JoseXS home">JOSE<span>XS</span><i></i></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#stack">Stack</a>
+        <a href="#writing">Writing</a>
+        <a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
+      </div>
     </nav>
 
-    <!-- header -->
-    <header class="header" id="home-section">
-        <div class="content">
-            <h1 class="header-heading">Hola, soy <span class="brand-name">Jose<span>XS</span></span></h1>
-            <div class="contact-div">
-                <div class="animate__animated animate__pulse"><a href="#about-section" class="btn">¿Quien?</a></div>
+    <main id="top">
+      <section class="hero section-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> INDEPENDENT DEVELOPER <span class="eyebrow-divider">/</span> SPAIN</p>
+          <h1>LESS TALK.<br><span>MORE BUILD.</span></h1>
+          <p class="hero-lead">Building things. Solving problems.<br class="desktop-break"> Figuring out what's next.</p>
+          <p class="hero-description">I'm Jose — a developer and product builder turning ideas into useful software, from the first line of code to production.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore selected work <span>↘</span></a>
+            <a class="text-link" href="#about">A little about me <span>↗</span></a>
+          </div>
+        </div>
+        <div class="hero-aside" aria-label="Developer statement">
+          <div class="terminal-card">
+            <div class="terminal-top"><span></span><span></span><span></span><small>josexs — ~/build</small></div>
+            <div class="terminal-body">
+              <p><b>01</b> <span class="terminal-muted">const</span> mindset = <em>"builder"</em>;</p>
+              <p><b>02</b> <span class="terminal-muted">const</span> focus = [</p>
+              <p><b>03</b> &nbsp; <em>"products"</em>,</p>
+              <p><b>04</b> &nbsp; <em>"engineering"</em>,</p>
+              <p><b>05</b> &nbsp; <em>"solving problems"</em></p>
+              <p><b>06</b> ];</p>
+              <p class="terminal-prompt"><span>➜</span> ship_it<span class="cursor"></span></p>
             </div>
+            <div class="terminal-foot"><span>ALWAYS BUILDING</span><span>EST. 2016</span></div>
+          </div>
+          <div class="hero-index"><span>01 — 05</span><span>SCROLL TO EXPLORE ↓</span></div>
         </div>
-    </header>
+        <div class="hero-bottom-line"></div>
+      </section>
 
-    <!-- about section -->
+      <section class="section-wrap work-section" id="work">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / SELECTED WORK</p><h2>Things I've <span>built.</span></h2></div>
+          <p class="section-intro">A few projects that reflect what I enjoy building: useful products, developer tools and solutions to real problems.</p>
+        </div>
+        <div id="project-container" class="project-grid"></div>
+      </section>
 
-    <section id="about-section">
-        <h1 class="heading">Sobre mi</h1>
-        <!-- about -->
-        <div class="about-container">
-            <div class="image-container">
-                <div class="square"></div>
-                <img src="assets/img/about.png" class="about-img" alt="JoseXS">
-                <div class="social-links">
-                    <a id="github" href="#" target="_blank"><img src="assets/img/github.png" class="social-img"
-                            alt="Github"></a>
-                    <a id="linkedin" href="#" target="_blank"><img src="assets/img/linked.png" class="social-img"
-                            alt="Linkedin"></a>
-                </div>
+      <section class="about-section" id="about">
+        <div class="section-wrap about-grid">
+          <div class="about-heading">
+            <p class="eyebrow">02 / THE PERSON BEHIND THE CODE</p>
+            <h2>Curiosity<br>turned into<br><span>craft.</span></h2>
+            <div class="about-stamp">BUILD<br>THINGS<br>THAT MATTER<span>✳</span></div>
+          </div>
+          <div class="about-copy">
+            <p class="about-lead">I'm an independent developer from Spain. I've been building software since 2016, learning by making things and figuring out how they work.</p>
+            <p>I enjoy working across the whole product lifecycle: understanding a problem, shaping the architecture, building the backend and frontend, automating the boring parts, and getting it running in production.</p>
+            <p>These days I'm especially interested in AI-assisted development, thoughtful software architecture, developer experience and self-hosted infrastructure. I like keeping things practical: less noise, more useful software.</p>
+            <div class="about-links">
+              <a href="https://github.com/josexs" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+              <a href="https://www.linkedin.com/in/jose-xs-gomez/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+              <a href="https://www.npmjs.com/~josexs" target="_blank" rel="noopener noreferrer">npm <span>↗</span></a>
             </div>
-
-            <!-- info part -->
-            <div class="info">
-                <div id="info"></div>
-                <a href="#contact-section" class="btn about">Contactame</a>
-                <a href="assets/files/cv.pdf" target="_blank" class="btn about">Descarga mi CV</a>
-            </div>
+          </div>
         </div>
+      </section>
 
-        <h2 class="sub-heading">Skills</h2>
-
-        <div id="skills" class="skills">
+      <section class="section-wrap stack-section" id="stack">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / TOOLBOX</p><h2>Tools of the <span>trade.</span></h2></div>
+          <p class="section-intro">A practical toolbox. I choose the technology that fits the problem, not the other way around.</p>
         </div>
-    </section>
-
-
-    <section id="article-section">
-        <h1 class="heading">Articulos</h1>
-
-        <div id="filterArticles" class="filter"></div>
-
-        <!--  articles cards -->
-        <div id="article-container" class="article-container"></div>
-    </section>
-
-    <section id="project-section">
-        <h1 class="heading">Proyectos</h1>
-
-        <div id="filterProjects" class="filter"></div>
-
-        <!--  project cards -->
-        <div id="project-container" class="project-container"></div>
-    </section>
-
-    <section id="contact-section">
-        <h1 class="heading">Contacto</h1>
-        <div class="form">
-            <form action="https://formspree.io/f/xlevglwy" method="POST">
-                <input name="email" type="email" placeholder="Email">
-                <textarea name="message" placeholder="Mensaje"></textarea>
-                <button type="submit" class="contact-btn">Contactar</button>
-            </form>
+        <div class="stack-groups">
+          <div class="stack-group"><p class="stack-label">LANGUAGES</p><div class="stack-items"><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>Rust</span><span>SQL</span><span>Bash</span></div></div>
+          <div class="stack-group"><p class="stack-label">FRAMEWORKS & RUNTIMES</p><div class="stack-items"><span>Angular</span><span>FastAPI</span><span>Node.js</span><span>Dioxus</span></div></div>
+          <div class="stack-group"><p class="stack-label">INFRASTRUCTURE & DATA</p><div class="stack-items"><span>Docker</span><span>Linux</span><span>MongoDB</span><span>Redis</span><span>Traefik</span><span>GitHub Actions</span></div></div>
         </div>
-    </section>
+      </section>
+
+      <section class="writing-section" id="writing">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <div><p class="eyebrow">04 / NOTES & IDEAS</p><h2>Writing from the <span>workbench.</span></h2></div>
+            <a class="text-link writing-profile" href="https://dev.to/josexs" target="_blank" rel="noopener noreferrer">All articles <span>↗</span></a>
+          </div>
+          <div id="article-container" class="article-grid" aria-live="polite">
+            <p class="loading-note">Fetching the latest articles…</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div class="section-wrap contact-grid">
+          <div>
+            <p class="eyebrow">05 / YOUR TURN</p>
+            <h2>Have something<br>good in <span>mind?</span></h2>
+          </div>
+          <div class="contact-copy">
+            <p>Have an idea, a problem to solve or just want to talk about building things? My inbox is open.</p>
+            <a class="button button-primary" href="mailto:hello@josexs.com">Get in touch <span>↗</span></a>
+            <p class="contact-social">Or find me on <a href="https://github.com/josexs" target="_blank" rel="noopener noreferrer">GitHub</a> and <a href="https://www.linkedin.com/in/jose-xs-gomez/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer section-wrap">
+      <a class="brand" href="#top">JOSE<span>XS</span><i></i></a>
+      <p>LESS TALK. MORE BUILD.</p>
+      <span>© <span id="current-year"></span> JOSEXS</span>
+    </footer>
+  </div>
+  <script src="project.js" defer></script>
+  <script src="articles.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
-
-<script src="./utils.js"></script>
-<script src="./project.js"></script>
-<script src="./articles.js"></script>
-<script src="./app.js"></script>
-
 </html>
