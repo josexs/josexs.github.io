@@ -21,16 +21,6 @@ const projects = [
   },
   {
     number: "03",
-    name: "JoseXS CLI",
-    type: "NPM PACKAGE",
-    description: "A small command-line project published to npm — making useful developer utilities available straight from the terminal.",
-    tags: ["Node.js", "CLI", "npm"],
-    url: "https://www.npmjs.com/package/josexs",
-    linkLabel: "View npm package",
-    image: "assets/img/orange-cli.png"
-  },
-  {
-    number: "04",
     name: "Router CLI",
     type: "OPEN SOURCE TOOL",
     description: "A terminal utility to manage a TP-Link AX3000 / Archer AX55 router without relying on the web interface.",
@@ -46,8 +36,8 @@ const projectContainer = document.getElementById("project-container");
 if (projectContainer) {
   projectContainer.innerHTML = projects.map((project) => {
     const visual = project.image
-      ? `<div class="project-visual"><span class="project-number">${project.number} / 04</span><img src="${project.image}" alt="${project.name} preview" loading="lazy"></div>`
-      : `<div class="project-visual no-image"><span class="project-number">${project.number} / 04</span><div class="project-mark">${project.mark}</div></div>`;
+      ? `<div class="project-visual"><span class="project-number">${project.number} / 03</span><img src="${project.image}" alt="${project.name} preview" loading="lazy"></div>`
+      : `<div class="project-visual no-image"><span class="project-number">${project.number} / 03</span><div class="project-mark">${project.mark}</div></div>`;
 
     return `
       <article class="project-card">
