@@ -1,93 +1,45 @@
-const responseDev = httpGet('https://dev.to/api/articles?username=josexs')
-const devArticles = JSON.parse(responseDev);
+const articleContainer = document.getElementById("article-container");
+const writingSection = document.getElementById("writing");
 
-const articlesData = [];
-devArticles.forEach((article) => {
-    const data = {
-        title: article.title,
-        tags: article.tag_list,
-        url: article.url,
-        description: article.description,
-        image: article.social_image,
-        created: article.published_at,
-        readTimeMinutes: article.readable_publish_date,
-        reactions: article.public_reactions_count
+async function loadArticles() {
+  if (!articleContainer) return;
+
+  try {
+    const response = await fetch("https://dev.to/api/articles?username=josexs&per_page=3");
+    if (!response.ok) throw new Error("Unable to load articles");
+
+    const articles = await response.json();
+    if (!Array.isArray(articles) || articles.length === 0) {
+      writingSection?.classList.add("is-empty");
+      articleContainer.innerHTML = '<p class="empty-note">No articles to show right now. Find me on <a href="https://dev.to/josexs" target="_blank" rel="noopener noreferrer">DEV Community ↗</a>.</p>';
+      return;
     }
-    return articlesData.push(data)
-})
 
-console.group(devArticles);
+    articleContainer.innerHTML = articles.slice(0, 3).map((article) => {
+      const date = article.published_at
+        ? new Date(article.published_at).toLocaleDateString("en", { year: "numeric", month: "short" }).toUpperCase()
+        : "ARTICLE";
+      const title = escapeHtml(article.title || "Untitled");
+      const description = escapeHtml(article.description || "");
+      return `
+        <a class="article-card" href="${article.url}" target="_blank" rel="noopener noreferrer">
+          <span class="article-date">${date} · ${Number(article.reading_time_minutes) || 1} MIN READ</span>
+          <h3>${title}</h3>
+          <p>${description}</p>
+          <span class="article-read">Read article <span>↗</span></span>
+        </a>
+      `;
+    }).join("");
+  } catch {
+    writingSection?.classList.add("is-empty");
+    articleContainer.innerHTML = '<p class="empty-note">Articles are temporarily unavailable. You can still browse them on <a href="https://dev.to/josexs" target="_blank" rel="noopener noreferrer">DEV Community ↗</a>.</p>';
+  }
+}
 
-const createTagsForArticles = () => {
-  const tags = [];
-  articlesData.map((item) => {
-    item.tags.forEach((item) => {
-      if (!tags.includes(item)) {
-        tags.push(item);
-      }
-    });
-  });
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  })[character]);
+}
 
-  const filterContainer = document.getElementById("filterArticles");
-  filterContainer.innerHTML += `<button class="btn filter-btn filter-article active">Todos</button>`;
-
-  tags.forEach((tag) => {
-    filterContainer.innerHTML += `<button class="btn filter-btn filter-article capitalize">${tag}</button>`;
-  });
-};
-
-const createArticlesCards = (data) => {
-  let articleContainer = document.getElementById("article-container");
-  articleContainer.innerHTML += `
-    <div class="article-card" data-tags="${data.tags}" data-url="${data.url}">
-      <div class="article-wrapper">
-        <div class="article-thumbnail">
-            <img src="assets/img/close.png" class="close-btn" alt="">
-            <img src="${data.image}" class="article-image" alt="${data.name}">
-        </div>
-        <div class="article-body">
-          <p class="article-title">${data.title}</p>
-          <p class="article-detail">${data.description}</p>
-          <p class="article-tags">${data.tags}</p>
-        </div>
-      </div>
-    </div>
-  `;
-};
-
-createTagsForArticles();
-articlesData.forEach((data) => createArticlesCards(data));
-
-// article cards open link
-const articles = document.querySelectorAll(".article-card");
-console.log({articles})
-
-articles.forEach((card) => {
-  card.addEventListener("click", (e) => {
-    const url = card.getAttribute("data-url");
-    window.open(url, '_blank');
-  });
-});
-
-
-// article filter function
-const tagsArticles = document.querySelectorAll(".filter-article");
-tagsArticles.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    articles.forEach((card) => {
-      if (btn.innerHTML.toLowerCase() == "todos") {
-        card.style.display = "block";
-      } else {
-        console.log(card.getAttribute("data-tags"));
-        if (card.getAttribute("data-tags").includes(btn.innerHTML.toLowerCase())) {
-          card.style.display = "block";
-        } else {
-          card.style.display = "none";
-        }
-      }
-    });
-
-    tagsArticles.forEach((item) => item.classList.remove("active"));
-    btn.classList.add("active");
-  });
-});
+loadArticles();
