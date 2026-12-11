@@ -53,7 +53,7 @@ if (projectContainer) {
       <article class="project-card">
         ${visual}
         <div class="project-body">
-          <div class="project-meta"><span class="project-type">${project.type}</span><span>0${project.number}</span></div>
+          <div class="project-meta"><span class="project-type">${project.type}</span><span>${project.number}</span></div>
           <h3>${project.name}</h3>
           <p>${project.description}</p>
           <div class="project-tags">${project.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
