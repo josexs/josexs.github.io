@@ -1,41 +1,21 @@
-// nav toggle
-let links = document.querySelectorAll(".links");
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
 
-links.forEach((link) => {
-  link.addEventListener("click", () => {
-    links.forEach((item) => item.classList.remove("active"));
-    link.classList.add("active");
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
   });
-});
 
-// toggle navbar in mobile view
-const toggleBtn = document.querySelector(".toggle-btn");
-const ul = document.querySelector(".nav-links-container");
-
-toggleBtn.addEventListener("click", () => {
-  toggleBtn.classList.toggle("active");
-  ul.classList.toggle("active");
-});
-
-
-const aboutMe = () => {
-  const github = document.getElementById('github');
-  const linkedin = document.getElementById('linkedin');
-  const info = document.getElementById('info');
-  github.href = 'https://github.com/josexs';
-  linkedin.href = 'https://www.linkedin.com/in/jose-xs-gomez/';
-  info.innerHTML = `Madrileño de 35 años, autodidacta desde los 10 años en el mundo de la informática. <br><br>
-
-  Aprendiendo a desarrollar con 15 años, he ido creando webs, aplicaciones frontend y backend, en diferentes lenguajes.<br><br>
-  
-  En mis ratos libres, me dedico a desarrollar un nuevo proyecto hibrido llamado CarsTournaments, con Ionic 6, Angular 12, y NodeJS<br>`;
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open menu");
+    });
+  });
 }
 
-const skills = () => {
-  const skills = ['HTML', 'CSS3', 'SASS', 'Javascript', 'Typescript', 'Python', 'Markdown', 'Dart', 'Shell', 'Ionic', 'Angular', 'AngularJS', 'Capacitor', 'Bootstrap', 'ExpressJS', 'Flutter'];
-  const skillsDiv = document.getElementById('skills');
-  skills.forEach((skill)=> skillsDiv.innerHTML += `<p class="skill-name">${skill}</p>`)
-}
-
-aboutMe()
-skills()
+const year = document.getElementById("current-year");
+if (year) year.textContent = new Date().getFullYear();
