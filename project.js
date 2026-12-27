@@ -7,27 +7,27 @@ const projects = [
     tags: ["Product development", "Full-stack", "Music"],
     url: "https://xsmusic.es",
     linkLabel: "Explore the platform",
-    mark: "XS<span>MUSIC</span>"
+    image: "https://raw.githubusercontent.com/josexs/josexs/master/images/xsmusic.png"
   },
   {
     number: "02",
-    name: "XSTheme",
-    type: "DEVELOPER TOOL",
-    description: "A dark Visual Studio Code theme built around deep tones, clean contrast and a distinctive red accent.",
-    tags: ["VS Code", "Theme design", "Open source"],
-    url: "https://marketplace.visualstudio.com/items?itemName=JoseXS.xstheme",
-    linkLabel: "View on Marketplace",
-    image: "assets/img/vscode-xstheme.png"
+    name: "nomecontroles",
+    type: "INDEPENDENT PRODUCT",
+    description: "A traffic panel for Spain, built as a product with real users.",
+    tags: ["Product development", "Full-stack", "Traffic"],
+    url: "https://nomecontroles-web.vercel.app/",
+    linkLabel: "Open nomecontroles",
+    image: "https://raw.githubusercontent.com/josexs/josexs/master/images/nomecontroles.png"
   },
   {
     number: "03",
-    name: "Router CLI",
-    type: "OPEN SOURCE TOOL",
-    description: "A terminal utility to manage a TP-Link AX3000 / Archer AX55 router without relying on the web interface.",
-    tags: ["CLI", "Automation", "Networking"],
-    url: "https://github.com/josexs/router-cli",
-    linkLabel: "View source on GitHub",
-    mark: "ROUTER<span>_</span>"
+    name: "Caos en la Mesa",
+    type: "INDEPENDENT PRODUCT",
+    description: "A card game for friends, built as a product with real users.",
+    tags: ["Product development", "Full-stack", "Game"],
+    url: "https://questions-web-zeta.vercel.app/#/",
+    linkLabel: "Play Caos en la Mesa",
+    image: "https://raw.githubusercontent.com/josexs/josexs/master/images/caos.png"
   }
 ];
 
@@ -37,7 +37,7 @@ if (projectContainer) {
   projectContainer.innerHTML = projects.map((project) => {
     const visual = project.image
       ? `<div class="project-visual"><span class="project-number">${project.number} / 03</span><img src="${project.image}" alt="${project.name} preview" loading="lazy"></div>`
-      : `<div class="project-visual no-image"><span class="project-number">${project.number} / 03</span><div class="project-mark">${project.mark}</div></div>`;
+      : `<div class="project-visual no-image"><span class="project-number">${project.number} / 03</span><div class="project-mark" aria-hidden="true">${project.mark}</div></div>`;
 
     return `
       <article class="project-card">
@@ -47,7 +47,7 @@ if (projectContainer) {
           <h3>${project.name}</h3>
           <p>${project.description}</p>
           <div class="project-tags">${project.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
-          <a class="project-link" href="${project.url}" target="_blank" rel="noopener noreferrer">${project.linkLabel}<span>↗</span></a>
+          <a class="project-link" href="${project.url}" target="_blank" rel="noopener noreferrer">${project.linkLabel} <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     `;
