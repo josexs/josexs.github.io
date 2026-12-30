@@ -11,12 +11,12 @@ const projects = [
   },
   {
     number: "02",
-    name: "nomecontroles",
+    name: "NoMeControles",
     type: "INDEPENDENT PRODUCT",
     description: "A traffic panel for Spain, built as a product with real users.",
     tags: ["Product development", "Full-stack", "Traffic"],
     url: "https://nomecontroles-web.vercel.app/",
-    linkLabel: "Open nomecontroles",
+    linkLabel: "Open NoMeControles",
     image: "https://raw.githubusercontent.com/josexs/josexs/master/images/nomecontroles.png"
   },
   {
