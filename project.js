@@ -25,7 +25,7 @@ const projects = [
     type: "INDEPENDENT PRODUCT",
     description: "A card game for friends, built as a product with real users.",
     tags: ["Product development", "Full-stack", "Game"],
-    url: "https://questions-web-zeta.vercel.app/#/",
+    url: "https://caosenlamesa.vercel.app",
     linkLabel: "Play Caos en la Mesa",
     image: "https://raw.githubusercontent.com/josexs/josexs/master/images/caos.png"
   }
